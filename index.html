@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CONECT@EDU 2026 | 1er Congreso Internacional de Experiencias Pedagógicas</title>
+  <meta name="description" content="Congreso Internacional de Experiencias Pedagógicas - Conectando mentes, transformando aprendizajes. 17 y 18 de septiembre de 2026. Modalidad Híbrida. UTS Bucaramanga.">
+  <meta name="keywords" content="congreso, educación, pedagogía, UTS, Bucaramanga, internacional, híbrido, innovación educativa">
+  <meta name="theme-color" content="#0a1628">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: { DEFAULT: '#0a1628', light: '#1a2d4a' },
+            lime: { DEFAULT: '#c8e000', hover: '#b8d000' },
+            teal: { DEFAULT: '#00b4cc', hover: '#009eb3' },
+          },
+          fontFamily: {
+            sans: ['Poppins', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .gradient-text { background: linear-gradient(135deg, #c8e000, #00b4cc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-bg { background: linear-gradient(135deg, #0a1628 0%, #1a2d4a 50%, #0a1628 100%); }
+    .hero-bg::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 80%, rgba(200,224,0,0.1) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(0,180,204,0.1) 0%, transparent 50%); pointer-events: none; }
+  </style>
+</head>
+<body class="font-sans bg-white text-dark antialiased">
+
+  <!-- ============================================
+       HEADER
+  ============================================ -->
+  <header id="header" class="fixed top-0 left-0 right-0 z-50 bg-dark transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 sm:gap-3">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-lime to-teal rounded-lg flex items-center justify-center font-extrabold text-dark text-sm sm:text-lg">C@E</div>
+          <div class="flex flex-col">
+            <span class="font-bold text-white text-sm sm:text-lg leading-tight">CONECT@EDU</span>
+            <span class="text-[10px] sm:text-xs text-slate-400 hidden sm:block">2026 - UTS</span>
+          </div>
+        </a>
+        
+        <!-- Desktop Nav -->
+        <nav class="hidden lg:flex items-center gap-6 xl:gap-8">
+          <a href="#about" class="text-slate-400 hover:text-lime text-sm font-medium transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-lime after:transition-all hover:after:w-full">Acerca de</a>
+          <a href="#convocatoria" class="text-slate-400 hover:text-lime text-sm font-medium transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-lime after:transition-all hover:after:w-full">Convocatoria</a>
+          <a href="#agenda" class="text-slate-400 hover:text-lime text-sm font-medium transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-lime after:transition-all hover:after:w-full">Agenda</a>
+          <a href="#modalidad" class="text-slate-400 hover:text-lime text-sm font-medium transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-lime after:transition-all hover:after:w-full">Modalidad</a>
+          <a href="#participantes" class="text-slate-400 hover:text-lime text-sm font-medium transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-lime after:transition-all hover:after:w-full">Participantes</a>
+          <a href="#faq" class="text-slate-400 hover:text-lime text-sm font-medium transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-lime after:transition-all hover:after:w-full">FAQ</a>
+        </nav>
+        
+        <!-- Desktop Buttons -->
+        <div class="hidden lg:flex items-center gap-3">
+          <a href="#convocatoria" class="px-4 py-2 text-sm font-semibold text-white border-2 border-white rounded-lg hover:bg-white hover:text-dark transition-all">Enviar Propuesta</a>
+          <a href="#inscripcion" class="px-4 py-2 text-sm font-semibold bg-lime text-dark rounded-lg hover:bg-lime-hover transition-all">Inscribirse</a>
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button id="menuToggle" class="lg:hidden p-2 flex flex-col gap-1.5" aria-label="Menu">
+          <span class="w-6 h-0.5 bg-white transition-all"></span>
+          <span class="w-6 h-0.5 bg-white transition-all"></span>
+          <span class="w-6 h-0.5 bg-white transition-all"></span>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="lg:hidden fixed top-16 sm:top-20 left-0 right-0 bg-dark border-t border-dark-light transform -translate-y-full opacity-0 invisible transition-all duration-300">
+      <div class="px-4 py-6 flex flex-col gap-4">
+        <a href="#about" class="text-slate-400 hover:text-lime text-base font-medium py-2 transition-colors">Acerca de</a>
+        <a href="#convocatoria" class="text-slate-400 hover:text-lime text-base font-medium py-2 transition-colors">Convocatoria</a>
+        <a href="#agenda" class="text-slate-400 hover:text-lime text-base font-medium py-2 transition-colors">Agenda</a>
+        <a href="#modalidad" class="text-slate-400 hover:text-lime text-base font-medium py-2 transition-colors">Modalidad</a>
+        <a href="#participantes" class="text-slate-400 hover:text-lime text-base font-medium py-2 transition-colors">Participantes</a>
+        <a href="#faq" class="text-slate-400 hover:text-lime text-base font-medium py-2 transition-colors">FAQ</a>
+        <div class="flex flex-col gap-3 pt-4 border-t border-dark-light">
+          <a href="#convocatoria" class="w-full px-4 py-3 text-center text-sm font-semibold text-white border-2 border-white rounded-lg hover:bg-white hover:text-dark transition-all">Enviar Propuesta</a>
+          <a href="#inscripcion" class="w-full px-4 py-3 text-center text-sm font-semibold bg-lime text-dark rounded-lg hover:bg-lime-hover transition-all">Inscribirse</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       HERO
+  ============================================ -->
+  <section class="hero-bg min-h-screen flex items-center pt-20 sm:pt-24 pb-12 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-4xl mx-auto">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 bg-lime/15 text-lime px-4 py-2 rounded-full text-xs sm:text-sm font-medium mb-4 sm:mb-6 border border-lime/30">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>
+          1era Edición - Bucaramanga, Colombia
+        </div>
+        
+        <!-- Title -->
+        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-3 sm:mb-4 leading-tight text-balance">
+          <span class="gradient-text">CONECT@EDU</span> 2026
+        </h1>
+        
+        <!-- Slogan -->
+        <p class="text-lg sm:text-xl md:text-2xl text-teal font-medium mb-4 sm:mb-6 text-pretty">Conectando mentes, transformando aprendizajes</p>
+        
+        <!-- Description -->
+        <p class="text-base sm:text-lg text-slate-400 mb-6 sm:mb-8 max-w-2xl mx-auto text-pretty px-4">
+          1er Congreso Internacional de Experiencias Pedagógicas. Un espacio para compartir, aprender y transformar la educación.
+        </p>
+        
+        <!-- Meta Info -->
+        <div class="flex flex-wrap justify-center gap-3 sm:gap-6 mb-6 sm:mb-8 px-4">
+          <div class="flex items-center gap-2 text-slate-400 text-sm sm:text-base">
+            <svg class="w-5 h-5 text-lime flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            <span>17 y 18 de Septiembre</span>
+          </div>
+          <div class="flex items-center gap-2 text-slate-400 text-sm sm:text-base">
+            <svg class="w-5 h-5 text-lime flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            <span>UTS - Bucaramanga</span>
+          </div>
+          <div class="flex items-center gap-2 text-slate-400 text-sm sm:text-base">
+            <svg class="w-5 h-5 text-lime flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+            <span>Modalidad Híbrida</span>
+          </div>
+        </div>
+        
+        <!-- Countdown -->
+        <div id="countdown" class="flex justify-center gap-2 sm:gap-4 mb-6 sm:mb-8 px-4">
+          <div class="bg-white/5 border border-white/10 rounded-xl px-3 sm:px-6 py-3 sm:py-4 min-w-[60px] sm:min-w-[80px]">
+            <div id="days" class="text-xl sm:text-3xl font-bold text-lime">--</div>
+            <div class="text-[10px] sm:text-xs text-slate-400 uppercase">Días</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl px-3 sm:px-6 py-3 sm:py-4 min-w-[60px] sm:min-w-[80px]">
+            <div id="hours" class="text-xl sm:text-3xl font-bold text-lime">--</div>
+            <div class="text-[10px] sm:text-xs text-slate-400 uppercase">Horas</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl px-3 sm:px-6 py-3 sm:py-4 min-w-[60px] sm:min-w-[80px]">
+            <div id="minutes" class="text-xl sm:text-3xl font-bold text-lime">--</div>
+            <div class="text-[10px] sm:text-xs text-slate-400 uppercase">Min</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl px-3 sm:px-6 py-3 sm:py-4 min-w-[60px] sm:min-w-[80px]">
+            <div id="seconds" class="text-xl sm:text-3xl font-bold text-lime">--</div>
+            <div class="text-[10px] sm:text-xs text-slate-400 uppercase">Seg</div>
+          </div>
+        </div>
+        
+        <!-- Buttons -->
+        <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 px-4">
+          <a href="#inscripcion" class="px-6 sm:px-8 py-3 sm:py-4 bg-lime text-dark font-semibold rounded-xl hover:bg-lime-hover transition-all transform hover:-translate-y-0.5 text-sm sm:text-base">Inscribirse Ahora</a>
+          <a href="#convocatoria" class="px-6 sm:px-8 py-3 sm:py-4 bg-teal text-white font-semibold rounded-xl hover:bg-teal-hover transition-all transform hover:-translate-y-0.5 text-sm sm:text-base">Enviar Propuesta</a>
+          <a href="#about" class="px-6 sm:px-8 py-3 sm:py-4 bg-transparent border-2 border-white text-white font-semibold rounded-xl hover:bg-white hover:text-dark transition-all text-sm sm:text-base">Conocer Más</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       QUICK INFO BAND
+  ============================================ -->
+  <section class="bg-lime py-4 sm:py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8">
+        <div class="flex items-center justify-center sm:justify-start gap-3">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 bg-dark rounded-full flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-lime" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+          </div>
+          <div>
+            <div class="text-[10px] sm:text-xs text-dark/70 uppercase font-semibold">Modalidades</div>
+            <div class="text-sm sm:text-base font-semibold text-dark">Presencial & Virtual</div>
+          </div>
+        </div>
+        <div class="flex items-center justify-center gap-3">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 bg-dark rounded-full flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-lime" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+          <div>
+            <div class="text-[10px] sm:text-xs text-dark/70 uppercase font-semibold">Fecha Límite</div>
+            <div class="text-sm sm:text-base font-semibold text-dark">15 de Agosto 2026</div>
+          </div>
+        </div>
+        <div class="flex items-center justify-center sm:justify-end gap-3">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 bg-dark rounded-full flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-lime" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path></svg>
+          </div>
+          <div>
+            <div class="text-[10px] sm:text-xs text-dark/70 uppercase font-semibold">Idiomas</div>
+            <div class="text-sm sm:text-base font-semibold text-dark">Español & Inglés</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       ABOUT SECTION
+  ============================================ -->
+  <section id="about" class="py-16 sm:py-20 lg:py-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10 sm:mb-12 fade-in">
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-dark mb-4">Acerca del Congreso</h2>
+        <p class="text-base sm:text-lg text-slate-500 max-w-3xl mx-auto text-pretty">
+          Un espacio de encuentro para docentes, investigadores y profesionales de la educación que buscan compartir y transformar las prácticas pedagógicas.
+        </p>
+      </div>
+      
+      <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-12 fade-in">
+        <p class="text-slate-600 mb-4 text-sm sm:text-base">
+          CONECT@EDU 2026 nace como una iniciativa de las Unidades Tecnológicas de Santander para crear un espacio de diálogo, reflexión y colaboración en torno a las experiencias pedagógicas innovadoras que están transformando la educación en Iberoamérica y el mundo.
+        </p>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Durante dos días, conectaremos a cientos de participantes de diferentes países para compartir investigaciones, prácticas exitosas y visiones sobre el futuro de la educación.
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="bg-white rounded-xl p-6 sm:p-8 shadow-md hover:shadow-lg transition-all hover:-translate-y-1 fade-in">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-6 bg-gradient-to-br from-lime/20 to-teal/20 rounded-full flex items-center justify-center">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+          </div>
+          <h3 class="text-base sm:text-lg font-semibold text-dark mb-2 text-center">Compartir Experiencias</h3>
+          <p class="text-sm text-slate-500 text-center">Difundir prácticas pedagógicas innovadoras y efectivas</p>
+        </div>
+        
+        <div class="bg-white rounded-xl p-6 sm:p-8 shadow-md hover:shadow-lg transition-all hover:-translate-y-1 fade-in">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-6 bg-gradient-to-br from-lime/20 to-teal/20 rounded-full flex items-center justify-center">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+          </div>
+          <h3 class="text-base sm:text-lg font-semibold text-dark mb-2 text-center">Crear Redes</h3>
+          <p class="text-sm text-slate-500 text-center">Fomentar la colaboración entre instituciones educativas</p>
+        </div>
+        
+        <div class="bg-white rounded-xl p-6 sm:p-8 shadow-md hover:shadow-lg transition-all hover:-translate-y-1 fade-in">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-6 bg-gradient-to-br from-lime/20 to-teal/20 rounded-full flex items-center justify-center">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+          </div>
+          <h3 class="text-base sm:text-lg font-semibold text-dark mb-2 text-center">Impulsar Innovación</h3>
+          <p class="text-sm text-slate-500 text-center">Promover nuevas metodologías y tecnologías educativas</p>
+        </div>
+        
+        <div class="bg-white rounded-xl p-6 sm:p-8 shadow-md hover:shadow-lg transition-all hover:-translate-y-1 fade-in">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-6 bg-gradient-to-br from-lime/20 to-teal/20 rounded-full flex items-center justify-center">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+          </div>
+          <h3 class="text-base sm:text-lg font-semibold text-dark mb-2 text-center">Generar Conocimiento</h3>
+          <p class="text-sm text-slate-500 text-center">Contribuir a la investigación educativa global</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CONVOCATORIA SECTION
+  ============================================ -->
+  <section id="convocatoria" class="py-16 sm:py-20 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10 sm:mb-12 fade-in">
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-dark mb-4">Convocatoria</h2>
+        <p class="text-base sm:text-lg text-slate-500 max-w-3xl mx-auto text-pretty">
+          Invitamos a docentes, investigadores y profesionales de la educación a compartir sus experiencias pedagógicas en nuestro congreso.
+        </p>
+      </div>
+      
+      <div class="max-w-3xl mx-auto mb-8 sm:mb-10 fade-in">
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-4">
+          <div class="flex items-center gap-2 text-sm text-slate-600">
+            <svg class="w-4 h-4 text-teal flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span>Resumen 300 palabras</span>
+          </div>
+          <div class="flex items-center gap-2 text-sm text-slate-600">
+            <svg class="w-4 h-4 text-teal flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span>Español o Inglés</span>
+          </div>
+          <div class="flex items-center gap-2 text-sm text-slate-600">
+            <svg class="w-4 h-4 text-teal flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span>Formato APA 7</span>
+          </div>
+          <div class="flex items-center gap-2 text-sm text-slate-600">
+            <svg class="w-4 h-4 text-teal flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span>Trabajo Original</span>
+          </div>
+          <div class="flex items-center gap-2 text-sm text-slate-600">
+            <svg class="w-4 h-4 text-teal flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span>Revisión por Pares</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Tabs -->
+      <div class="fade-in">
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-6 sm:mb-8">
+          <button class="tab-btn px-4 sm:px-6 py-2.5 sm:py-3 bg-teal text-white rounded-lg font-semibold text-sm transition-all" data-tab="ponencias">Ponencias</button>
+          <button class="tab-btn px-4 sm:px-6 py-2.5 sm:py-3 bg-slate-100 text-slate-600 rounded-lg font-semibold text-sm hover:bg-slate-200 transition-all" data-tab="posters">Pósters</button>
+          <button class="tab-btn px-4 sm:px-6 py-2.5 sm:py-3 bg-slate-100 text-slate-600 rounded-lg font-semibold text-sm hover:bg-slate-200 transition-all" data-tab="panel">Panel de Expertos</button>
+        </div>
+        
+        <div id="tab-ponencias" class="tab-content active">
+          <div class="bg-white rounded-xl p-6 sm:p-8 shadow-lg max-w-2xl mx-auto border border-slate-100">
+            <h3 class="text-xl sm:text-2xl font-bold text-dark mb-3 sm:mb-4">Ponencias</h3>
+            <p class="text-slate-600 mb-4 sm:mb-6 text-sm sm:text-base">Presentaciones orales de 15-20 minutos sobre investigaciones o experiencias pedagógicas innovadoras, seguidas de un espacio para preguntas.</p>
+            
+            <div class="inline-flex items-center gap-2 bg-lime/15 text-dark px-4 py-2 rounded-full text-xs sm:text-sm font-semibold mb-4 sm:mb-6">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              Fecha límite: 15 de Agosto 2026
+            </div>
+            
+            <div class="bg-slate-50 rounded-lg p-4 sm:p-5 mb-4 sm:mb-6">
+              <h4 class="font-semibold text-dark mb-3 text-sm sm:text-base">Requisitos:</h4>
+              <ul class="flex flex-col gap-2">
+                <li class="flex items-start gap-2 text-sm text-slate-600">
+                  <svg class="w-4 h-4 text-teal mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                  Resumen extendido (máx. 1500 palabras)
+                </li>
+                <li class="flex items-start gap-2 text-sm text-slate-600">
+                  <svg class="w-4 h-4 text-teal mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                  Incluir metodología y resultados
+                </li>
+                <li class="flex items-start gap-2 text-sm text-slate-600">
+                  <svg class="w-4 h-4 text-teal mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                  Máximo 3 autores por trabajo
+                </li>
+                <li class="flex items-start gap-2 text-sm text-slate-600">
+                  <svg class="w-4 h-4 text-teal mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                  Presentación presencial o virtual
+                </li>
+              </ul>
+            </div>
+            
+            <a href="#" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-teal text-white font-semibold rounded-lg hover:bg-teal-hover transition-all text-sm sm:text-base">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+              Enviar Ponencia
+            </a>
+          </div>
+        </div>
+        
+        <div id="tab-posters" class="tab-content hidden">
+          <div class="bg-white rounded-xl p-6 sm:p-8 shadow-lg max-w-2xl mx-auto border border-slate-100">
+            <h3 class="text-xl sm:text-2xl font-bold text-dark mb-3 sm:mb-4">Pósters Científicos</h3>
+            <p class="text-slate-600 mb-4 sm:mb-6 text-sm sm:text-base">Presentaciones visuales de investigaciones o proyectos educativos en formato de cartel, con sesiones de exposición e interacción con los asistentes.</p>
+            
+            <div class="inline-flex items-center gap-2 bg-lime/15 text-dark px-4 py-2 rounded-full text-xs sm:text-sm font-semibold mb-4 sm:mb-6">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              Fecha límite: 15 de Agosto 2026
+            </div>
+            
+            <div class="bg-slate-50 rounded-lg p-4 sm:p-5 mb-4 sm:mb-6">
+              <h4 class="font-semibold text-dark mb-3 text-sm sm:text-base">Requisitos:</h4>
+              <ul class="flex flex-col gap-2">
+                <li class="flex items-start gap-2 text-sm text-slate-600">
+                  <svg class="w-4 h-4 text-teal mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                  Formato vertical 90cm x 120cm
+                </li>
+                <li class="flex items-start gap-2 text-sm text-slate-600">
+                  <svg class="w-4 h-4 text-teal mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                  Resumen corto (máx. 500 palabras)
+                </li>
+                <li class="flex items-start gap-2 text-sm text-slate-600">
+                  <svg class="w-4 h-4 text-teal mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                  Contenido visual y conciso
+                </li>
+                <li class="flex items-start gap-2 text-sm text-slate-600">
+                  <svg class="w-4 h-4 text-teal mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                  Exposición de 5 minutos
+                </li>
+              </ul>
+            </div>
+            
+            <a href="#" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-teal text-white font-semibold rounded-lg hover:bg-teal-hover transition-all text-sm sm:text-base">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+              Enviar Póster
+            </a>
+          </div>
+        </div>
+        
+        <div id="tab-panel" class="tab-content hidden">
+          <div class="bg-white rounded-xl p-6 sm:p-8 shadow-lg max-w-2xl mx-auto border border-slate-100">
+            <h3 class="text-xl sm:text-2xl font-bold text-dark mb-3 sm:mb-4">Panel de Expertos</h3>
+            <p class="text-slate-600 mb-4 sm:mb-6 text-sm sm:text-base">Sesiones de discusión con expertos en temas específicos de educación. Proponga un panel con mínimo 3 participantes de diferentes instituciones.</p>
+            
+            <div class="inline-flex items-center gap-2 bg-lime/15 text-dark px-4 py-2 rounded-full text-xs sm:text-sm font-semibold mb-4 sm:mb-6">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              Fecha límite: 1 de Agosto 2026
+            </div>
+            
+            <div class="bg-slate-50 rounded-lg p-4 sm:p-5 mb-4 sm:mb-6">
+              <h4 class="font-semibold text-dark mb-3 text-sm sm:text-base">Requisitos:</h4>
+              <ul class="flex flex-col gap-2">
+                <li class="flex items-start gap-2 text-sm text-slate-600">
+                  <svg class="w-4 h-4 text-teal mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                  Mínimo 3 panelistas de distintas instituciones
+                </li>
+                <li class="flex items-start gap-2 text-sm text-slate-600">
+                  <svg class="w-4 h-4 text-teal mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                  Propuesta de tema y preguntas guía
+                </li>
+                <li class="flex items-start gap-2 text-sm text-slate-600">
+                  <svg class="w-4 h-4 text-teal mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                  CVs de los participantes
+                </li>
+                <li class="flex items-start gap-2 text-sm text-slate-600">
+                  <svg class="w-4 h-4 text-teal mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                  Duración: 60-90 minutos
+                </li>
+              </ul>
+            </div>
+            
+            <a href="#" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-teal text-white font-semibold rounded-lg hover:bg-teal-hover transition-all text-sm sm:text-base">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+              Proponer Panel
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       AGENDA SECTION
+  ============================================ -->
+  <section id="agenda" class="py-16 sm:py-20 lg:py-24 bg-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10 sm:mb-12 fade-in">
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-4">Agenda Preliminar</h2>
+        <p class="text-base sm:text-lg text-slate-400 max-w-3xl mx-auto">
+          Dos días llenos de conferencias, talleres, presentaciones y networking
+        </p>
+      </div>
+      
+      <!-- Day Toggle -->
+      <div class="flex justify-center gap-2 sm:gap-3 mb-8 sm:mb-10 fade-in">
+        <button class="agenda-btn px-4 sm:px-6 py-2.5 sm:py-3 bg-lime text-dark rounded-lg font-semibold text-sm transition-all" data-day="day1">17 de Septiembre</button>
+        <button class="agenda-btn px-4 sm:px-6 py-2.5 sm:py-3 bg-white/10 text-slate-400 border border-white/20 rounded-lg font-semibold text-sm hover:bg-white/15 transition-all" data-day="day2">18 de Septiembre</button>
+      </div>
+      
+      <!-- Day 1 -->
+      <div id="day1" class="agenda-day active fade-in">
+        <div class="grid gap-4 sm:gap-6 md:grid-cols-2">
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6 hover:bg-white/[0.08] transition-all hover:-translate-y-1">
+            <div class="flex items-center gap-2 text-lime font-semibold text-sm mb-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              08:00 - 09:00
+            </div>
+            <h3 class="text-white font-semibold text-base sm:text-lg mb-1">Registro y Acreditación</h3>
+            <p class="text-slate-400 text-sm mb-3">Bienvenida a participantes presenciales</p>
+            <span class="inline-block px-3 py-1 bg-lime/20 text-lime rounded-full text-xs font-medium">Presencial</span>
+          </div>
+          
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6 hover:bg-white/[0.08] transition-all hover:-translate-y-1">
+            <div class="flex items-center gap-2 text-lime font-semibold text-sm mb-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              09:00 - 10:30
+            </div>
+            <h3 class="text-white font-semibold text-base sm:text-lg mb-1">Ceremonia de Inauguración</h3>
+            <p class="text-slate-400 text-sm mb-3">Palabras de bienvenida y conferencia magistral inaugural</p>
+            <div class="flex gap-2 flex-wrap">
+              <span class="inline-block px-3 py-1 bg-lime/20 text-lime rounded-full text-xs font-medium">Presencial</span>
+              <span class="inline-block px-3 py-1 bg-teal/20 text-teal rounded-full text-xs font-medium">Virtual</span>
+            </div>
+          </div>
+          
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6 hover:bg-white/[0.08] transition-all hover:-translate-y-1">
+            <div class="flex items-center gap-2 text-lime font-semibold text-sm mb-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              11:00 - 13:00
+            </div>
+            <h3 class="text-white font-semibold text-base sm:text-lg mb-1">Sesiones de Ponencias I</h3>
+            <p class="text-slate-400 text-sm mb-3">Presentaciones paralelas en 4 salas temáticas</p>
+            <div class="flex gap-2 flex-wrap">
+              <span class="inline-block px-3 py-1 bg-lime/20 text-lime rounded-full text-xs font-medium">Presencial</span>
+              <span class="inline-block px-3 py-1 bg-teal/20 text-teal rounded-full text-xs font-medium">Virtual</span>
+            </div>
+          </div>
+          
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6 hover:bg-white/[0.08] transition-all hover:-translate-y-1">
+            <div class="flex items-center gap-2 text-lime font-semibold text-sm mb-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              14:30 - 16:30
+            </div>
+            <h3 class="text-white font-semibold text-base sm:text-lg mb-1">Talleres Prácticos</h3>
+            <p class="text-slate-400 text-sm mb-3">Sesiones hands-on sobre herramientas y metodologías</p>
+            <div class="flex gap-2 flex-wrap">
+              <span class="inline-block px-3 py-1 bg-lime/20 text-lime rounded-full text-xs font-medium">Presencial</span>
+              <span class="inline-block px-3 py-1 bg-teal/20 text-teal rounded-full text-xs font-medium">Virtual</span>
+            </div>
+          </div>
+          
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6 hover:bg-white/[0.08] transition-all hover:-translate-y-1">
+            <div class="flex items-center gap-2 text-lime font-semibold text-sm mb-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              17:00 - 18:30
+            </div>
+            <h3 class="text-white font-semibold text-base sm:text-lg mb-1">Sesión de Pósters</h3>
+            <p class="text-slate-400 text-sm mb-3">Exposición e interacción con autores de pósters</p>
+            <span class="inline-block px-3 py-1 bg-lime/20 text-lime rounded-full text-xs font-medium">Presencial</span>
+          </div>
+          
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6 hover:bg-white/[0.08] transition-all hover:-translate-y-1">
+            <div class="flex items-center gap-2 text-lime font-semibold text-sm mb-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              19:00 - 21:00
+            </div>
+            <h3 class="text-white font-semibold text-base sm:text-lg mb-1">Cóctel de Networking</h3>
+            <p class="text-slate-400 text-sm mb-3">Espacio de socialización y conexión entre participantes</p>
+            <span class="inline-block px-3 py-1 bg-lime/20 text-lime rounded-full text-xs font-medium">Presencial</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Day 2 -->
+      <div id="day2" class="agenda-day hidden fade-in">
+        <div class="grid gap-4 sm:gap-6 md:grid-cols-2">
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6 hover:bg-white/[0.08] transition-all hover:-translate-y-1">
+            <div class="flex items-center gap-2 text-lime font-semibold text-sm mb-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              08:30 - 10:00
+            </div>
+            <h3 class="text-white font-semibold text-base sm:text-lg mb-1">Conferencia Magistral II</h3>
+            <p class="text-slate-400 text-sm mb-3">Invitado internacional sobre el futuro de la educación</p>
+            <div class="flex gap-2 flex-wrap">
+              <span class="inline-block px-3 py-1 bg-lime/20 text-lime rounded-full text-xs font-medium">Presencial</span>
+              <span class="inline-block px-3 py-1 bg-teal/20 text-teal rounded-full text-xs font-medium">Virtual</span>
+            </div>
+          </div>
+          
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6 hover:bg-white/[0.08] transition-all hover:-translate-y-1">
+            <div class="flex items-center gap-2 text-lime font-semibold text-sm mb-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              10:30 - 12:30
+            </div>
+            <h3 class="text-white font-semibold text-base sm:text-lg mb-1">Sesiones de Ponencias II</h3>
+            <p class="text-slate-400 text-sm mb-3">Segunda ronda de presentaciones paralelas</p>
+            <div class="flex gap-2 flex-wrap">
+              <span class="inline-block px-3 py-1 bg-lime/20 text-lime rounded-full text-xs font-medium">Presencial</span>
+              <span class="inline-block px-3 py-1 bg-teal/20 text-teal rounded-full text-xs font-medium">Virtual</span>
+            </div>
+          </div>
+          
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6 hover:bg-white/[0.08] transition-all hover:-translate-y-1">
+            <div class="flex items-center gap-2 text-lime font-semibold text-sm mb-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              14:00 - 15:30
+            </div>
+            <h3 class="text-white font-semibold text-base sm:text-lg mb-1">Panel de Expertos</h3>
+            <p class="text-slate-400 text-sm mb-3">Debate sobre innovación en educación superior</p>
+            <div class="flex gap-2 flex-wrap">
+              <span class="inline-block px-3 py-1 bg-lime/20 text-lime rounded-full text-xs font-medium">Presencial</span>
+              <span class="inline-block px-3 py-1 bg-teal/20 text-teal rounded-full text-xs font-medium">Virtual</span>
+            </div>
+          </div>
+          
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6 hover:bg-white/[0.08] transition-all hover:-translate-y-1">
+            <div class="flex items-center gap-2 text-lime font-semibold text-sm mb-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              16:00 - 17:30
+            </div>
+            <h3 class="text-white font-semibold text-base sm:text-lg mb-1">Sesiones de Ponencias III</h3>
+            <p class="text-slate-400 text-sm mb-3">Última ronda de presentaciones</p>
+            <div class="flex gap-2 flex-wrap">
+              <span class="inline-block px-3 py-1 bg-lime/20 text-lime rounded-full text-xs font-medium">Presencial</span>
+              <span class="inline-block px-3 py-1 bg-teal/20 text-teal rounded-full text-xs font-medium">Virtual</span>
+            </div>
+          </div>
+          
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6 hover:bg-white/[0.08] transition-all hover:-translate-y-1 md:col-span-2">
+            <div class="flex items-center gap-2 text-lime font-semibold text-sm mb-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              18:00 - 19:30
+            </div>
+            <h3 class="text-white font-semibold text-base sm:text-lg mb-1">Ceremonia de Clausura</h3>
+            <p class="text-slate-400 text-sm mb-3">Premiación de mejores trabajos, conclusiones y cierre oficial</p>
+            <div class="flex gap-2 flex-wrap">
+              <span class="inline-block px-3 py-1 bg-lime/20 text-lime rounded-full text-xs font-medium">Presencial</span>
+              <span class="inline-block px-3 py-1 bg-teal/20 text-teal rounded-full text-xs font-medium">Virtual</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Note -->
+      <div class="mt-8 sm:mt-10 p-4 sm:p-6 bg-white/5 rounded-xl border border-dashed border-white/20 text-center fade-in">
+        <p class="text-slate-400 text-sm sm:text-base">La agenda definitiva será publicada en Agosto 2026 con los detalles de cada sesión, ponentes y salas.</p>
+      </div>
+      
+      <!-- Buttons -->
+      <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 mt-8 sm:mt-10 fade-in">
+        <a href="#" class="px-6 py-3 bg-lime text-dark font-semibold rounded-xl hover:bg-lime-hover transition-all text-sm sm:text-base text-center">Descargar Agenda (PDF)</a>
+        <a href="#" class="px-6 py-3 border-2 border-white text-white font-semibold rounded-xl hover:bg-white hover:text-dark transition-all text-sm sm:text-base text-center">Añadir a Calendario</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       MODALIDAD SECTION
+  ============================================ -->
+  <section id="modalidad" class="py-16 sm:py-20 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10 sm:mb-12 fade-in">
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-dark mb-4">Modalidad Híbrida</h2>
+        <p class="text-base sm:text-lg text-slate-500 max-w-3xl mx-auto">
+          Participa de la forma que mejor se adapte a tus necesidades
+        </p>
+      </div>
+      
+      <div class="grid gap-6 md:grid-cols-2 max-w-5xl mx-auto">
+        <!-- Presencial -->
+        <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 border-2 border-slate-200 hover:border-lime transition-all fade-in">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 bg-lime rounded-xl flex items-center justify-center mb-4 sm:mb-6">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-dark mb-2">Presencial</h3>
+          <p class="text-slate-600 mb-4 sm:mb-6 text-sm sm:text-base">Vive la experiencia completa en las instalaciones de la UTS en Bucaramanga</p>
+          
+          <ul class="flex flex-col gap-3 mb-6">
+            <li class="flex items-start gap-3 text-sm sm:text-base">
+              <svg class="w-5 h-5 text-lime flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span class="text-slate-700">Acceso a todas las sesiones y talleres</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm sm:text-base">
+              <svg class="w-5 h-5 text-lime flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span class="text-slate-700">Networking presencial con participantes</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm sm:text-base">
+              <svg class="w-5 h-5 text-lime flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span class="text-slate-700">Kit de bienvenida y materiales</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm sm:text-base">
+              <svg class="w-5 h-5 text-lime flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span class="text-slate-700">Certificado de asistencia presencial</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm sm:text-base">
+              <svg class="w-5 h-5 text-lime flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span class="text-slate-700">Coffee breaks y almuerzo incluido</span>
+            </li>
+          </ul>
+          
+          <div class="text-center">
+            <div class="text-2xl sm:text-3xl font-bold text-dark mb-1">$250.000 COP</div>
+            <p class="text-slate-500 text-xs sm:text-sm mb-4">~$60 USD | Estudiantes: $150.000 COP</p>
+            <a href="#inscripcion" class="w-full inline-block px-6 py-3 bg-lime text-dark font-semibold rounded-lg hover:bg-lime-hover transition-all text-sm sm:text-base">Inscripción Presencial</a>
+          </div>
+        </div>
+        
+        <!-- Virtual -->
+        <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 border-2 border-slate-200 hover:border-teal transition-all fade-in">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 bg-teal rounded-xl flex items-center justify-center mb-4 sm:mb-6">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-dark mb-2">Virtual</h3>
+          <p class="text-slate-600 mb-4 sm:mb-6 text-sm sm:text-base">Participa desde cualquier parte del mundo vía streaming</p>
+          
+          <ul class="flex flex-col gap-3 mb-6">
+            <li class="flex items-start gap-3 text-sm sm:text-base">
+              <svg class="w-5 h-5 text-teal flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span class="text-slate-700">Transmisión en vivo de todas las sesiones</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm sm:text-base">
+              <svg class="w-5 h-5 text-teal flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span class="text-slate-700">Interacción vía chat y Q&A</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm sm:text-base">
+              <svg class="w-5 h-5 text-teal flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span class="text-slate-700">Acceso a grabaciones por 30 días</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm sm:text-base">
+              <svg class="w-5 h-5 text-teal flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span class="text-slate-700">Certificado de participación virtual</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm sm:text-base">
+              <svg class="w-5 h-5 text-teal flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span class="text-slate-700">Materiales digitales del congreso</span>
+            </li>
+          </ul>
+          
+          <div class="text-center">
+            <div class="text-2xl sm:text-3xl font-bold text-dark mb-1">$100.000 COP</div>
+            <p class="text-slate-500 text-xs sm:text-sm mb-4">~$25 USD | Estudiantes: $60.000 COP</p>
+            <a href="#inscripcion" class="w-full inline-block px-6 py-3 bg-teal text-white font-semibold rounded-lg hover:bg-teal-hover transition-all text-sm sm:text-base">Inscripción Virtual</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PARTICIPANTES SECTION
+  ============================================ -->
+  <section id="participantes" class="py-16 sm:py-20 lg:py-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10 sm:mb-12 fade-in">
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-dark mb-4">A Quién va Dirigido</h2>
+        <p class="text-base sm:text-lg text-slate-500 max-w-3xl mx-auto">
+          CONECT@EDU 2026 está diseñado para toda la comunidad educativa
+        </p>
+      </div>
+      
+      <div class="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="bg-white rounded-xl p-6 shadow-md text-center hover:shadow-lg transition-all fade-in">
+          <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-lime/30 to-teal/30 rounded-full flex items-center justify-center">
+            <svg class="w-8 h-8 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+          </div>
+          <h3 class="text-lg font-semibold text-dark mb-2">Estudiantes</h3>
+          <p class="text-sm text-slate-500">De pregrado y posgrado interesados en investigación educativa</p>
+        </div>
+        
+        <div class="bg-white rounded-xl p-6 shadow-md text-center hover:shadow-lg transition-all fade-in">
+          <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-lime/30 to-teal/30 rounded-full flex items-center justify-center">
+            <svg class="w-8 h-8 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+          </div>
+          <h3 class="text-lg font-semibold text-dark mb-2">Docentes</h3>
+          <p class="text-sm text-slate-500">De todos los niveles educativos buscando innovar en sus prácticas</p>
+        </div>
+        
+        <div class="bg-white rounded-xl p-6 shadow-md text-center hover:shadow-lg transition-all fade-in">
+          <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-lime/30 to-teal/30 rounded-full flex items-center justify-center">
+            <svg class="w-8 h-8 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+          </div>
+          <h3 class="text-lg font-semibold text-dark mb-2">Investigadores</h3>
+          <p class="text-sm text-slate-500">En educación, pedagogía y áreas afines</p>
+        </div>
+        
+        <div class="bg-white rounded-xl p-6 shadow-md text-center hover:shadow-lg transition-all fade-in">
+          <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-lime/30 to-teal/30 rounded-full flex items-center justify-center">
+            <svg class="w-8 h-8 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+          </div>
+          <h3 class="text-lg font-semibold text-dark mb-2">Instituciones</h3>
+          <p class="text-sm text-slate-500">Educativas interesadas en establecer alianzas y colaboraciones</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       ALIADOS SECTION
+  ============================================ -->
+  <section id="aliados" class="py-16 sm:py-20 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10 sm:mb-12 fade-in">
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-dark mb-4">Organizadores y Aliados</h2>
+        <p class="text-base sm:text-lg text-slate-500 max-w-3xl mx-auto">
+          Instituciones que hacen posible CONECT@EDU 2026
+        </p>
+      </div>
+      
+      <!-- Organizadores -->
+      <div class="mb-10 sm:mb-12 fade-in">
+        <h3 class="text-lg font-semibold text-dark text-center mb-6">Organizadores</h3>
+        <div class="flex flex-wrap justify-center gap-6 sm:gap-8">
+          <div class="w-36 sm:w-48 h-20 sm:h-24 bg-slate-100 rounded-xl flex items-center justify-center p-4">
+            <span class="text-slate-600 font-semibold text-sm text-center">Unidades Tecnológicas de Santander</span>
+          </div>
+          <div class="w-36 sm:w-48 h-20 sm:h-24 bg-slate-100 rounded-xl flex items-center justify-center p-4">
+            <span class="text-slate-600 font-semibold text-sm text-center">Facultad de Educación UTS</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Aliados Académicos -->
+      <div class="mb-10 sm:mb-12 fade-in">
+        <h3 class="text-lg font-semibold text-dark text-center mb-6">Aliados Académicos</h3>
+        <div class="flex flex-wrap justify-center gap-4 sm:gap-6">
+          <div class="w-28 sm:w-36 h-16 sm:h-20 bg-slate-50 rounded-lg flex items-center justify-center p-3 border border-slate-200">
+            <span class="text-slate-500 font-medium text-xs text-center">Universidad Nacional</span>
+          </div>
+          <div class="w-28 sm:w-36 h-16 sm:h-20 bg-slate-50 rounded-lg flex items-center justify-center p-3 border border-slate-200">
+            <span class="text-slate-500 font-medium text-xs text-center">Universidad de Salamanca</span>
+          </div>
+          <div class="w-28 sm:w-36 h-16 sm:h-20 bg-slate-50 rounded-lg flex items-center justify-center p-3 border border-slate-200">
+            <span class="text-slate-500 font-medium text-xs text-center">UNAM México</span>
+          </div>
+          <div class="w-28 sm:w-36 h-16 sm:h-20 bg-slate-50 rounded-lg flex items-center justify-center p-3 border border-slate-200">
+            <span class="text-slate-500 font-medium text-xs text-center">UIS</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Patrocinadores -->
+      <div class="fade-in">
+        <h3 class="text-lg font-semibold text-dark text-center mb-6">Patrocinadores</h3>
+        <div class="flex flex-wrap justify-center gap-4 sm:gap-6">
+          <div class="w-24 sm:w-32 h-14 sm:h-16 bg-slate-50 rounded-lg flex items-center justify-center p-3 border border-slate-200">
+            <span class="text-slate-400 font-medium text-xs text-center">Sponsor 1</span>
+          </div>
+          <div class="w-24 sm:w-32 h-14 sm:h-16 bg-slate-50 rounded-lg flex items-center justify-center p-3 border border-slate-200">
+            <span class="text-slate-400 font-medium text-xs text-center">Sponsor 2</span>
+          </div>
+          <div class="w-24 sm:w-32 h-14 sm:h-16 bg-slate-50 rounded-lg flex items-center justify-center p-3 border border-slate-200">
+            <span class="text-slate-400 font-medium text-xs text-center">Sponsor 3</span>
+          </div>
+        </div>
+        <p class="text-center text-slate-500 text-sm mt-6">Interesado en patrocinar? <a href="mailto:congreso@uts.edu.co" class="text-teal hover:underline">Contáctenos</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       RECURSOS SECTION
+  ============================================ -->
+  <section id="recursos" class="py-16 sm:py-20 lg:py-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10 sm:mb-12 fade-in">
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-dark mb-4">Recursos y Memorias</h2>
+        <p class="text-base sm:text-lg text-slate-500 max-w-3xl mx-auto">
+          Documentos y materiales para participantes
+        </p>
+      </div>
+      
+      <div class="grid gap-6 md:grid-cols-2 max-w-4xl mx-auto">
+        <!-- Antes del Congreso -->
+        <div class="bg-white rounded-xl p-6 sm:p-8 shadow-md fade-in">
+          <h3 class="text-lg sm:text-xl font-bold text-dark mb-4 flex items-center gap-2">
+            <svg class="w-5 h-5 text-lime" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            Antes del Congreso
+          </h3>
+          <ul class="flex flex-col gap-3">
+            <li>
+              <a href="#" class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg hover:bg-slate-100 transition-all group">
+                <div class="w-10 h-10 bg-lime/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5 text-lime" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="font-medium text-dark text-sm group-hover:text-teal transition-colors">Plantilla de Ponencia</div>
+                  <div class="text-xs text-slate-500">DOCX - 45 KB</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg hover:bg-slate-100 transition-all group">
+                <div class="w-10 h-10 bg-lime/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5 text-lime" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="font-medium text-dark text-sm group-hover:text-teal transition-colors">Plantilla de Póster</div>
+                  <div class="text-xs text-slate-500">PPTX - 2.3 MB</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg hover:bg-slate-100 transition-all group">
+                <div class="w-10 h-10 bg-lime/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5 text-lime" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="font-medium text-dark text-sm group-hover:text-teal transition-colors">Guía para Autores</div>
+                  <div class="text-xs text-slate-500">PDF - 320 KB</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg hover:bg-slate-100 transition-all group">
+                <div class="w-10 h-10 bg-lime/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5 text-lime" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="font-medium text-dark text-sm group-hover:text-teal transition-colors">Bases de la Convocatoria</div>
+                  <div class="text-xs text-slate-500">PDF - 180 KB</div>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Después del Congreso -->
+        <div class="bg-white rounded-xl p-6 sm:p-8 shadow-md fade-in">
+          <h3 class="text-lg sm:text-xl font-bold text-dark mb-4 flex items-center gap-2">
+            <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+            Después del Congreso
+          </h3>
+          <div class="p-6 bg-slate-50 rounded-lg text-center">
+            <svg class="w-12 h-12 mx-auto text-slate-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <p class="text-slate-500 text-sm mb-2">Disponible después del evento</p>
+            <p class="text-slate-400 text-xs">Las memorias, grabaciones y certificados estarán disponibles a partir del 25 de septiembre de 2026</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FAQ SECTION
+  ============================================ -->
+  <section id="faq" class="py-16 sm:py-20 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10 sm:mb-12 fade-in">
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-dark mb-4">Preguntas Frecuentes</h2>
+        <p class="text-base sm:text-lg text-slate-500 max-w-3xl mx-auto">
+          Encuentra respuestas a las dudas más comunes
+        </p>
+      </div>
+      
+      <div class="grid gap-8 lg:grid-cols-2 max-w-6xl mx-auto">
+        <!-- FAQ Accordion -->
+        <div class="fade-in">
+          <div class="flex flex-col gap-3">
+            <div class="faq-item border border-slate-200 rounded-xl overflow-hidden">
+              <button class="faq-btn w-full flex items-center justify-between p-4 sm:p-5 text-left bg-white hover:bg-slate-50 transition-colors">
+                <span class="font-semibold text-dark text-sm sm:text-base pr-4">Como puedo inscribirme al congreso?</span>
+                <svg class="faq-icon w-5 h-5 text-slate-400 flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+              </button>
+              <div class="faq-content hidden px-4 sm:px-5 pb-4 sm:pb-5">
+                <p class="text-slate-600 text-sm">Puede inscribirse a través de nuestra plataforma en línea haciendo clic en el botón "Inscribirse" en la parte superior de esta página. Complete el formulario de registro, seleccione su modalidad de participación (presencial o virtual) y realice el pago correspondiente.</p>
+              </div>
+            </div>
+            
+            <div class="faq-item border border-slate-200 rounded-xl overflow-hidden">
+              <button class="faq-btn w-full flex items-center justify-between p-4 sm:p-5 text-left bg-white hover:bg-slate-50 transition-colors">
+                <span class="font-semibold text-dark text-sm sm:text-base pr-4">Cuales son las fechas límite importantes?</span>
+                <svg class="faq-icon w-5 h-5 text-slate-400 flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+              </button>
+              <div class="faq-content hidden px-4 sm:px-5 pb-4 sm:pb-5">
+                <p class="text-slate-600 text-sm">Las fechas clave son: Envío de propuestas (ponencias y pósters): 15 de agosto de 2026. Propuestas de paneles: 1 de agosto de 2026. Notificación de aceptación: 25 de agosto de 2026. Inscripción con descuento: hasta el 31 de julio de 2026.</p>
+              </div>
+            </div>
+            
+            <div class="faq-item border border-slate-200 rounded-xl overflow-hidden">
+              <button class="faq-btn w-full flex items-center justify-between p-4 sm:p-5 text-left bg-white hover:bg-slate-50 transition-colors">
+                <span class="font-semibold text-dark text-sm sm:text-base pr-4">Se emitirán certificados de participación?</span>
+                <svg class="faq-icon w-5 h-5 text-slate-400 flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+              </button>
+              <div class="faq-content hidden px-4 sm:px-5 pb-4 sm:pb-5">
+                <p class="text-slate-600 text-sm">Sí, todos los participantes recibirán un certificado digital de asistencia. Los ponentes y autores de pósters recibirán certificados adicionales que acrediten su participación como presentadores. Los certificados serán enviados por correo electrónico después del congreso.</p>
+              </div>
+            </div>
+            
+            <div class="faq-item border border-slate-200 rounded-xl overflow-hidden">
+              <button class="faq-btn w-full flex items-center justify-between p-4 sm:p-5 text-left bg-white hover:bg-slate-50 transition-colors">
+                <span class="font-semibold text-dark text-sm sm:text-base pr-4">Puedo presentar mi ponencia de forma virtual?</span>
+                <svg class="faq-icon w-5 h-5 text-slate-400 flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+              </button>
+              <div class="faq-content hidden px-4 sm:px-5 pb-4 sm:pb-5">
+                <p class="text-slate-600 text-sm">Sí, el congreso es híbrido y permite presentaciones tanto presenciales como virtuales. Al enviar su propuesta, deberá indicar su modalidad preferida. Las presentaciones virtuales se realizarán mediante videoconferencia en tiempo real.</p>
+              </div>
+            </div>
+            
+            <div class="faq-item border border-slate-200 rounded-xl overflow-hidden">
+              <button class="faq-btn w-full flex items-center justify-between p-4 sm:p-5 text-left bg-white hover:bg-slate-50 transition-colors">
+                <span class="font-semibold text-dark text-sm sm:text-base pr-4">Hay descuentos para estudiantes?</span>
+                <svg class="faq-icon w-5 h-5 text-slate-400 flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+              </button>
+              <div class="faq-content hidden px-4 sm:px-5 pb-4 sm:pb-5">
+                <p class="text-slate-600 text-sm">Sí, ofrecemos tarifas especiales para estudiantes de pregrado y posgrado. Presencial: $150.000 COP (regular $250.000 COP). Virtual: $60.000 COP (regular $100.000 COP). Se requiere presentar carné estudiantil vigente.</p>
+              </div>
+            </div>
+            
+            <div class="faq-item border border-slate-200 rounded-xl overflow-hidden">
+              <button class="faq-btn w-full flex items-center justify-between p-4 sm:p-5 text-left bg-white hover:bg-slate-50 transition-colors">
+                <span class="font-semibold text-dark text-sm sm:text-base pr-4">Los trabajos serán publicados?</span>
+                <svg class="faq-icon w-5 h-5 text-slate-400 flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+              </button>
+              <div class="faq-content hidden px-4 sm:px-5 pb-4 sm:pb-5">
+                <p class="text-slate-600 text-sm">Sí, todos los trabajos aceptados serán publicados en las memorias del congreso con ISBN. Los mejores trabajos serán invitados a publicar versiones extendidas en revistas indexadas aliadas al evento.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Contact Form -->
+        <div class="fade-in">
+          <div class="bg-slate-50 rounded-xl p-6 sm:p-8">
+            <h3 class="text-lg sm:text-xl font-bold text-dark mb-2">Tiene otra pregunta?</h3>
+            <p class="text-slate-500 text-sm mb-6">Contáctenos y le responderemos a la brevedad</p>
+            
+            <form class="flex flex-col gap-4">
+              <div>
+                <label for="name" class="block text-sm font-medium text-dark mb-1">Nombre completo</label>
+                <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal focus:border-transparent text-sm" placeholder="Su nombre">
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium text-dark mb-1">Correo electrónico</label>
+                <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal focus:border-transparent text-sm" placeholder="correo@ejemplo.com">
+              </div>
+              <div>
+                <label for="subject" class="block text-sm font-medium text-dark mb-1">Asunto</label>
+                <select id="subject" name="subject" class="w-full px-4 py-3 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal focus:border-transparent text-sm bg-white">
+                  <option value="">Seleccione un tema</option>
+                  <option value="inscripcion">Inscripción</option>
+                  <option value="convocatoria">Convocatoria</option>
+                  <option value="patrocinio">Patrocinio</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </div>
+              <div>
+                <label for="message" class="block text-sm font-medium text-dark mb-1">Mensaje</label>
+                <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal focus:border-transparent text-sm resize-none" placeholder="Escriba su consulta aquí..."></textarea>
+              </div>
+              <button type="submit" class="w-full px-6 py-3 bg-teal text-white font-semibold rounded-lg hover:bg-teal-hover transition-all text-sm sm:text-base">Enviar Mensaje</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+  ============================================ -->
+  <footer class="bg-dark py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 mb-8 sm:mb-12">
+        <!-- Logo & Info -->
+        <div class="sm:col-span-2 lg:col-span-1">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-gradient-to-br from-lime to-teal rounded-lg flex items-center justify-center font-extrabold text-dark text-sm">C@E</div>
+            <div>
+              <div class="font-bold text-white">CONECT@EDU 2026</div>
+              <div class="text-xs text-slate-400">UTS - Bucaramanga</div>
+            </div>
+          </div>
+          <p class="text-slate-400 text-sm mb-4">1er Congreso Internacional de Experiencias Pedagógicas. Conectando mentes, transformando aprendizajes.</p>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-lime hover:text-dark text-slate-400 transition-all">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-lime hover:text-dark text-slate-400 transition-all">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-lime hover:text-dark text-slate-400 transition-all">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-lime hover:text-dark text-slate-400 transition-all">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-semibold mb-4 text-sm">Enlaces Rápidos</h4>
+          <ul class="flex flex-col gap-2">
+            <li><a href="#about" class="text-slate-400 hover:text-lime text-sm transition-colors">Acerca de</a></li>
+            <li><a href="#convocatoria" class="text-slate-400 hover:text-lime text-sm transition-colors">Convocatoria</a></li>
+            <li><a href="#agenda" class="text-slate-400 hover:text-lime text-sm transition-colors">Agenda</a></li>
+            <li><a href="#modalidad" class="text-slate-400 hover:text-lime text-sm transition-colors">Modalidad</a></li>
+            <li><a href="#faq" class="text-slate-400 hover:text-lime text-sm transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+        
+        <!-- Resources -->
+        <div>
+          <h4 class="text-white font-semibold mb-4 text-sm">Recursos</h4>
+          <ul class="flex flex-col gap-2">
+            <li><a href="#" class="text-slate-400 hover:text-lime text-sm transition-colors">Plantillas</a></li>
+            <li><a href="#" class="text-slate-400 hover:text-lime text-sm transition-colors">Guía de Autores</a></li>
+            <li><a href="#" class="text-slate-400 hover:text-lime text-sm transition-colors">Bases</a></li>
+            <li><a href="#" class="text-slate-400 hover:text-lime text-sm transition-colors">Memorias</a></li>
+          </ul>
+        </div>
+        
+        <!-- Contact -->
+        <div>
+          <h4 class="text-white font-semibold mb-4 text-sm">Contacto</h4>
+          <ul class="flex flex-col gap-3">
+            <li class="flex items-start gap-2 text-slate-400 text-sm">
+              <svg class="w-4 h-4 text-lime flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+              <span>congreso@uts.edu.co</span>
+            </li>
+            <li class="flex items-start gap-2 text-slate-400 text-sm">
+              <svg class="w-4 h-4 text-lime flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+              <span>+57 607 6917700 Ext. 1234</span>
+            </li>
+            <li class="flex items-start gap-2 text-slate-400 text-sm">
+              <svg class="w-4 h-4 text-lime flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+              <span>Calle 65 No. 12-58, Bucaramanga, Colombia</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Bottom -->
+      <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p class="text-slate-400 text-xs sm:text-sm text-center sm:text-left">2026 CONECT@EDU. Todos los derechos reservados. UTS - Unidades Tecnológicas de Santander.</p>
+        <div class="flex gap-4 sm:gap-6 text-xs sm:text-sm">
+          <a href="#" class="text-slate-400 hover:text-lime transition-colors">Términos</a>
+          <a href="#" class="text-slate-400 hover:text-lime transition-colors">Privacidad</a>
+          <a href="#" class="text-slate-400 hover:text-lime transition-colors">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================
+       FLOATING BUTTON
+  ============================================ -->
+  <a href="#inscripcion" id="floatingBtn" class="fixed bottom-6 right-6 z-40 px-5 py-3 bg-lime text-dark font-semibold rounded-full shadow-lg hover:bg-lime-hover transition-all transform translate-y-20 opacity-0 flex items-center gap-2 text-sm">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+    Inscribirse
+  </a>
+
+  <!-- ============================================
+       JAVASCRIPT
+  ============================================ -->
+  <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      mobileMenu.classList.toggle('translate-y-0');
+      mobileMenu.classList.toggle('-translate-y-full');
+      mobileMenu.classList.toggle('opacity-100');
+      mobileMenu.classList.toggle('opacity-0');
+      mobileMenu.classList.toggle('visible');
+      mobileMenu.classList.toggle('invisible');
+    });
+    
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        mobileMenu.classList.remove('translate-y-0', 'opacity-100', 'visible');
+        mobileMenu.classList.add('-translate-y-full', 'opacity-0', 'invisible');
+      });
+    });
+    
+    // Header scroll effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('shadow-lg');
+      } else {
+        header.classList.remove('shadow-lg');
+      }
+    });
+    
+    // Countdown Timer
+    function updateCountdown() {
+      const eventDate = new Date('September 17, 2026 09:00:00').getTime();
+      const now = new Date().getTime();
+      const distance = eventDate - now;
+      
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+      
+      document.getElementById('days').textContent = days.toString().padStart(2, '0');
+      document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+      document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+      document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+    }
+    
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+    
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        
+        tabBtns.forEach(b => {
+          b.classList.remove('bg-teal', 'text-white');
+          b.classList.add('bg-slate-100', 'text-slate-600');
+        });
+        btn.classList.remove('bg-slate-100', 'text-slate-600');
+        btn.classList.add('bg-teal', 'text-white');
+        
+        tabContents.forEach(content => {
+          content.classList.add('hidden');
+          content.classList.remove('active');
+        });
+        document.getElementById(`tab-${tab}`).classList.remove('hidden');
+        document.getElementById(`tab-${tab}`).classList.add('active');
+      });
+    });
+    
+    // Agenda Day Toggle
+    const agendaBtns = document.querySelectorAll('.agenda-btn');
+    const agendaDays = document.querySelectorAll('.agenda-day');
+    
+    agendaBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const day = btn.dataset.day;
+        
+        agendaBtns.forEach(b => {
+          b.classList.remove('bg-lime', 'text-dark');
+          b.classList.add('bg-white/10', 'text-slate-400', 'border', 'border-white/20');
+        });
+        btn.classList.remove('bg-white/10', 'text-slate-400', 'border', 'border-white/20');
+        btn.classList.add('bg-lime', 'text-dark');
+        
+        agendaDays.forEach(d => {
+          d.classList.add('hidden');
+          d.classList.remove('active');
+        });
+        document.getElementById(day).classList.remove('hidden');
+        document.getElementById(day).classList.add('active');
+      });
+    });
+    
+    // FAQ Accordion
+    const faqBtns = document.querySelectorAll('.faq-btn');
+    
+    faqBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const content = btn.nextElementSibling;
+        const icon = btn.querySelector('.faq-icon');
+        
+        // Close all other items
+        document.querySelectorAll('.faq-item').forEach(otherItem => {
+          if (otherItem !== item) {
+            otherItem.querySelector('.faq-content').classList.add('hidden');
+            otherItem.querySelector('.faq-icon').classList.remove('rotate-180');
+          }
+        });
+        
+        // Toggle current item
+        content.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+      });
+    });
+    
+    // Floating Button
+    const floatingBtn = document.getElementById('floatingBtn');
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 600) {
+        floatingBtn.classList.remove('translate-y-20', 'opacity-0');
+        floatingBtn.classList.add('translate-y-0', 'opacity-100');
+      } else {
+        floatingBtn.classList.add('translate-y-20', 'opacity-0');
+        floatingBtn.classList.remove('translate-y-0', 'opacity-100');
+      }
+    });
+    
+    // Fade In Animation on Scroll
+    const fadeElements = document.querySelectorAll('.fade-in');
+    
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+    
+    fadeElements.forEach(el => observer.observe(el));
+    
+    // Form submission (prevent default for demo)
+    document.querySelector('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Gracias por su mensaje. Le responderemos pronto.');
+    });
+  </script>
+</body>
+</html>
